@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Аудит — Класс Клининг × RAUJIN STUDIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Spectral:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#080808;
+  --bg2:#111111;
+  --bg3:#1a1a1a;
+  --bg4:#222222;
+  --gold:#C4A35A;
+  --gold-dim:rgba(196,163,90,0.12);
+  --gold-mid:rgba(196,163,90,0.35);
+  --text:#E8E0D0;
+  --text-dim:rgba(232,224,208,0.55);
+  --text-faint:rgba(232,224,208,0.25);
+  --border:rgba(232,224,208,0.08);
+  --border-mid:rgba(232,224,208,0.15);
+  --red:rgba(220,80,60,0.9);
+  --red-dim:rgba(220,80,60,0.12);
+  --yellow:rgba(220,180,60,0.9);
+  --yellow-dim:rgba(220,180,60,0.10);
+  --green:rgba(80,185,120,0.9);
+  --green-dim:rgba(80,185,120,0.10);
+  --f-display:'Cormorant Garamond',serif;
+  --f-body:'Spectral',serif;
+  --f-mono:'JetBrains Mono',monospace;
+}
+
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--f-body);
+  font-weight:300;
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* GRAIN */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity:0.035;
+  pointer-events:none;
+  z-index:999;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.25rem 3rem;
+  border-bottom:1px solid var(--border);
+  background:rgba(8,8,8,0.88);
+  backdrop-filter:blur(12px);
+  z-index:100;
+}
+.nav-logo{
+  font-family:var(--f-mono);
+  font-size:11px;
+  letter-spacing:0.18em;
+  color:var(--gold);
+  text-transform:uppercase;
+}
+.nav-links{
+  display:flex;gap:2rem;list-style:none;
+}
+.nav-links a{
+  font-family:var(--f-mono);
+  font-size:10px;
+  letter-spacing:0.14em;
+  color:var(--text-dim);
+  text-decoration:none;
+  text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--gold)}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:8rem 2rem 6rem;
+  position:relative;
+  border-bottom:1px solid var(--border);
+}
+.hero-label{
+  font-family:var(--f-mono);
+  font-size:10px;
+  letter-spacing:0.22em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:2.5rem;
+}
+.hero h1{
+  font-family:var(--f-display);
+  font-size:clamp(3rem,6vw,5.5rem);
+  font-weight:300;
+  line-height:1.1;
+  letter-spacing:-0.01em;
+  margin-bottom:1.5rem;
+  max-width:860px;
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--gold);
+}
+.hero-sub{
+  font-size:1rem;
+  color:var(--text-dim);
+  max-width:520px;
+  line-height:1.7;
+  margin-bottom:3.5rem;
+}
+.hero-meta{
+  display:flex;gap:3rem;
+  font-family:var(--f-mono);
+  font-size:10px;
+  letter-spacing:0.14em;
+  color:var(--text-faint);
+  text-transform:uppercase;
+}
+.hero-line{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:1px;height:80px;
+  background:linear-gradient(to bottom, var(--gold-mid), transparent);
+}
+
+/* SECTION */
+section{padding:7rem 3rem;border-bottom:1px solid var(--border)}
+.container{max-width:1080px;margin:0 auto}
+
+/* SECTION HEADER */
+.section-tag{
+  font-family:var(--f-mono);
+  font-size:10px;
+  letter-spacing:0.2em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:0.75rem;
+}
+.section-tag::before{
+  content:'';
+  display:inline-block;
+  width:24px;height:1px;
+  background:var(--gold);
+}
+.section-title{
+  font-family:var(--f-display);
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:300;
+  line-height:1.15;
+  letter-spacing:-0.01em;
+  margin-bottom:1rem;
+}
+.section-title em{font-style:italic;color:var(--gold)}
+.section-lead{
+  font-size:1rem;
+  color:var(--text-dim);
+  max-width:640px;
+  line-height:1.75;
+  margin-bottom:4rem;
+}
+
+/* SCORE CARD */
+.score-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1px;
+  background:var(--border);
+  margin-bottom:4rem;
+  border:1px solid var(--border);
+}
+.score-item{
+  background:var(--bg2);
+  padding:1.75rem 1.5rem;
+}
+.score-label{
+  font-family:var(--f-mono);
+  font-size:10px;
+  letter-spacing:0.14em;
+  color:var(--text-dim);
+  text-transform:uppercase;
+  margin-bottom:0.75rem;
+}
+.score-val{
+  font-family:var(--f-display);
+  font-size:2.5rem;
+  font-weight:300;
+  line-height:1;
+  margin-bottom:0.5rem;
+}
+.score-desc{font-size:0.85rem;color:var(--text-dim);line-height:1.5}
+.s-bad{color:#C0503A}
+.s-ok{color:#C4A35A}
+.s-mid{color:#8FA870}
+
+/* SLIDE BLOCKS */
+.slides-grid{display:flex;flex-direction:column;gap:2px;background:var(--border)}
+.slide-row{
+  display:grid;
+  grid-template-columns:80px 1fr;
+  background:var(--bg2);
+  border-left:2px solid transparent;
+  transition:border-color 0.2s;
+}
+.slide-row:hover{border-left-color:var(--gold)}
+.slide-num{
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:2rem 1rem;
+  font-family:var(--f-display);
+  font-size:2rem;
+  font-weight:300;
+  color:var(--text-faint);
+  border-right:1px solid var(--border);
+}
+.slide-content{padding:2rem 2rem 2rem 2rem}
+.slide-title{
+  font-family:var(--f-display);
+  font-size:1.35rem;
+  font-weight:400;
+  margin-bottom:0.5rem;
+  letter-spacing:0.01em;
+}
+.slide-subtitle{
+  font-family:var(--f-mono);
+  font-size:10px;
+  letter-spacing:0.14em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.slide-desc{font-size:0.9rem;color:var(--text-dim);margin-bottom:1rem;line-height:1.7}
+.issues{display:flex;flex-direction:column;gap:0.5rem}
+.issue{
+  display:flex;align-items:flex-start;gap:0.75rem;
+  font-size:0.875rem;
+  line-height:1.6;
+  color:var(--text);
+}
+.issue-dot{
+  flex-shrink:0;
+  width:5px;height:5px;
+  border-radius:50%;
+  margin-top:0.55rem;
+}
+.dot-red{background:var(--red)}
+.dot-yellow{background:var(--yellow)}
+.dot-gold{background:var(--gold)}
+
+/* SITE AUDIT */
+.viewport-tabs{
+  display:flex;gap:1px;
+  background:var(--border);
+  margin-bottom:0;
+  border:1px solid var(--border);
+  border-bottom:none;
+}
+.vt{
+  padding:0.875rem 1.5rem;
+  font-family:var(--f-mono);
+  font-size:10px;
+  letter-spacing:0.14em;
+  color:var(--text-dim);
+  text-transform:uppercase;
+  background:var(--bg3);
+  cursor:pointer;
+  border:none;
+  transition:all 0.2s;
+}
+.vt.active,.vt:hover{
+  background:var(--bg2);
+  color:var(--gold);
+}
+.viewport-panel{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  padding:2.5rem;
+  display:none;
+}
+.viewport-panel.active{display:block}
+
+.audit-block{margin-bottom:2.5rem}
+.audit-block:last-child{margin-bottom:0}
+.audit-block-title{
+  font-family:var(--f-mono);
+  font-size:10px;
+  letter-spacing:0.18em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:1rem;
+  padding-bottom:0.75rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:0.5rem;
+}
+.audit-items{display:flex;flex-direction:column;gap:0.625rem}
+.ai{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:0.875rem 1rem;
+  background:var(--bg3);
+  border:1px solid var(--border);
+}
+.ai-badge{
+  flex-shrink:0;
+  font-family:var(--f-mono);
+  font-size:9px;
+  letter-spacing:0.1em;
+  padding:0.3rem 0.6rem;
+  text-transform:uppercase;
+  white-space:nowrap;
+  border:1px solid;
+}
+.b-crit{color:var(--red);border-color:rgba(220,80,60,0.3);background:var(--red-dim)}
+.b-imp{color:var(--yellow);border-color:rgba(220,180,60,0.3);background:var(--yellow-dim)}
+.b-ok{color:var(--green);border-color:rgba(80,185,120,0.3);background:var(--green-dim)}
+.ai-text{font-size:0.875rem;color:var(--text);line-height:1.6}
+.ai-text strong{color:var(--gold);font-weight:500}
+
+/* BUGS TABLE */
+.bugs-table{width:100%;border-collapse:collapse;margin-top:2rem}
+.bugs-table th{
+  font-family:var(--f-mono);
+  font-size:9px;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--text-dim);
+  text-align:left;
+  padding:0.75rem 1rem;
+  background:var(--bg3);
+  border-bottom:1px solid var(--border);
+}
+.bugs-table td{
+  padding:1rem 1rem;
+  font-size:0.875rem;
+  border-bottom:1px solid var(--border);
+  vertical-align:top;
+  line-height:1.6;
+}
+.bugs-table tr:last-child td{border-bottom:none}
+.bugs-table tr:hover td{background:rgba(196,163,90,0.03)}
+.bug-num{
+  font-family:var(--f-mono);
+  font-size:10px;
+  color:var(--text-dim);
+}
+.crit-pill{
+  display:inline-flex;align-items:center;
+  font-family:var(--f-mono);
+  font-size:9px;
+  letter-spacing:0.1em;
+  padding:0.25rem 0.6rem;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.cp-red{background:var(--red-dim);color:var(--red);border:1px solid rgba(220,80,60,0.25)}
+.cp-yellow{background:var(--yellow-dim);color:var(--yellow);border:1px solid rgba(220,180,60,0.25)}
+.cp-green{background:var(--green-dim);color:var(--green);border:1px solid rgba(80,185,120,0.25)}
+
+/* STRATEGY */
+.strategy-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1px;
+  background:var(--border);
+}
+.strat-card{
+  background:var(--bg2);
+  padding:2.5rem 2rem;
+  position:relative;
+}
+.strat-num{
+  font-family:var(--f-display);
+  font-size:4rem;
+  font-weight:300;
+  color:var(--gold-dim);
+  line-height:1;
+  margin-bottom:1.5rem;
+  border-bottom:1px solid var(--border);
+  padding-bottom:1.5rem;
+}
+.strat-card h3{
+  font-family:var(--f-display);
+  font-size:1.4rem;
+  font-weight:400;
+  margin-bottom:0.75rem;
+  line-height:1.2;
+}
+.strat-card p{font-size:0.875rem;color:var(--text-dim);line-height:1.7}
+.strat-card ul{margin-top:1rem;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.strat-card ul li{
+  font-size:0.875rem;
+  color:var(--text-dim);
+  line-height:1.6;
+  display:flex;gap:0.75rem;align-items:flex-start;
+}
+.strat-card ul li::before{
+  content:'→';
+  color:var(--gold);
+  flex-shrink:0;
+  margin-top:0.05rem;
+}
+
+/* PRIORITIES */
+.priority-list{display:flex;flex-direction:column;gap:1px;background:var(--border);margin-top:3rem}
+.prio{
+  display:grid;
+  grid-template-columns:48px 1fr auto;
+  align-items:center;
+  gap:1.5rem;
+  padding:1.5rem 2rem;
+  background:var(--bg2);
+  border-left:2px solid transparent;
+}
+.prio-1{border-left-color:var(--red)}
+.prio-2{border-left-color:var(--yellow)}
+.prio-3{border-left-color:var(--gold)}
+.prio-4{border-left-color:rgba(100,100,100,0.5)}
+.prio-n{
+  font-family:var(--f-display);
+  font-size:1.75rem;
+  font-weight:300;
+  color:var(--text-faint);
+}
+.prio-body h4{
+  font-size:0.95rem;
+  font-weight:500;
+  margin-bottom:0.25rem;
+  font-family:var(--f-body);
+}
+.prio-body p{font-size:0.85rem;color:var(--text-dim);line-height:1.6}
+.prio-tag{
+  font-family:var(--f-mono);
+  font-size:9px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  padding:0.3rem 0.75rem;
+  border:1px solid var(--border);
+  color:var(--text-dim);
+}
+
+/* NEW SLIDE STRUCTURE */
+.new-slides{display:flex;flex-direction:column;gap:1px;background:var(--border);margin-top:2rem}
+.ns{
+  display:grid;
+  grid-template-columns:60px 1fr;
+  background:var(--bg2);
+}
+.ns-n{
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-display);
+  font-size:1.5rem;
+  font-weight:300;
+  color:var(--gold);
+  background:var(--gold-dim);
+  border-right:1px solid var(--border);
+}
+.ns-body{padding:1.25rem 1.75rem}
+.ns-title{
+  font-size:0.875rem;
+  font-weight:500;
+  margin-bottom:0.25rem;
+}
+.ns-desc{font-size:0.825rem;color:var(--text-dim);line-height:1.6}
+
+/* CALLOUT */
+.callout{
+  background:var(--gold-dim);
+  border:1px solid var(--gold-mid);
+  border-left:3px solid var(--gold);
+  padding:1.75rem 2rem;
+  margin:3rem 0;
+}
+.callout-tag{
+  font-family:var(--f-mono);
+  font-size:9px;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:0.75rem;
+}
+.callout p{font-size:0.95rem;color:var(--text);line-height:1.75}
+.callout strong{color:var(--gold);font-weight:500}
+
+/* DIVIDER */
+.divider{
+  display:flex;align-items:center;gap:1.5rem;
+  margin:4rem 0;
+  color:var(--text-faint);
+  font-family:var(--f-mono);
+  font-size:9px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+}
+.divider::before,.divider::after{
+  content:'';flex:1;height:1px;background:var(--border);
+}
+
+/* FOOTER */
+footer{
+  padding:4rem 3rem;
+  text-align:center;
+  border-top:1px solid var(--border);
+}
+.footer-logo{
+  font-family:var(--f-display);
+  font-size:1.5rem;
+  font-weight:300;
+  letter-spacing:0.1em;
+  color:var(--gold);
+  margin-bottom:0.75rem;
+}
+.footer-sub{
+  font-family:var(--f-mono);
+  font-size:9px;
+  letter-spacing:0.2em;
+  color:var(--text-faint);
+  text-transform:uppercase;
+}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  section{padding:5rem 1.5rem}
+  .slide-row{grid-template-columns:50px 1fr}
+  .prio{grid-template-columns:36px 1fr}
+  .prio-tag{display:none}
+  .viewport-panel{padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">RAUJIN STUDIO — Аудит</div>
+  <ul class="nav-links">
+    <li><a href="#summary">Резюме</a></li>
+    <li><a href="#presentation">Презентация</a></li>
+    <li><a href="#site">Сайт</a></li>
+    <li><a href="#bugs">Баги</a></li>
+    <li><a href="#strategy">Стратегия</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Дизайн-аудит / Ребрендинг</div>
+  <h1>Класс Клининг —<br><em>анатомия бренда</em></h1>
+  <p class="hero-sub">Полный визуальный и стратегический аудит презентации и сайта. Подготовлен RAUJIN STUDIO как основа для ребрендинга.</p>
+  <div class="hero-meta">
+    <span>23 июня 2026</span>
+    <span>8 слайдов PDF</span>
+    <span>5 viewport'ов</span>
+    <span>RAUJIN STUDIO</span>
+  </div>
+  <div class="hero-line"></div>
+</div>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <div class="container">
+    <div class="section-tag">01 — Резюме</div>
+    <h2 class="section-title">Реальный масштаб.<br><em>Невидимый бренд.</em></h2>
+    <p class="section-lead">Класс Клининг существует с 2007 года. За 18 лет — МВД, нефтяной порт, апарт-отели VALO, БАЛТИНВЕСТБАНК, «Невский Плаза». Это не малый бизнес. Но ни презентация, ни сайт этого не говорят.</p>
+
+    <div class="score-grid">
+      <div class="score-item">
+        <div class="score-label">Визуальная идентичность</div>
+        <div class="score-val s-bad">3<span style="font-size:1.5rem;color:var(--text-faint)">/10</span></div>
+        <div class="score-desc">Шаблонный корпоратив, нет характера</div>
+      </div>
+      <div class="score-item">
+        <div class="score-label">Единство стиля</div>
+        <div class="score-val s-bad">2<span style="font-size:1.5rem;color:var(--text-faint)">/10</span></div>
+        <div class="score-desc">Сайт и презентация — визуально разные компании</div>
+      </div>
+      <div class="score-item">
+        <div class="score-label">Сила позиционирования</div>
+        <div class="score-val s-bad">3<span style="font-size:1.5rem;color:var(--text-faint)">/10</span></div>
+        <div class="score-desc">«Делаем мир чище» — говорят все</div>
+      </div>
+      <div class="score-item">
+        <div class="score-label">Убедительность B2B</div>
+        <div class="score-val s-ok">5<span style="font-size:1.5rem;color:var(--text-faint)">/10</span></div>
+        <div class="score-desc">Данные есть, поданы слабо</div>
+      </div>
+      <div class="score-item">
+        <div class="score-label">Технический сайт</div>
+        <div class="score-val s-bad">4<span style="font-size:1.5rem;color:var(--text-faint)">/10</span></div>
+        <div class="score-desc">3 критических бага на мобайле</div>
+      </div>
+      <div class="score-item">
+        <div class="score-label">Реальный потенциал</div>
+        <div class="score-val s-mid" style="color:#8FA870">9<span style="font-size:1.5rem;color:var(--text-faint)">/10</span></div>
+        <div class="score-desc">18 лет + госклиенты + спец. работы</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-tag">Ключевой вывод</div>
+      <p>Класс Клининг — компания с реальными активами, которая визуально и коммуникационно ведёт себя как новичок рынка. <strong>Ребрендинг должен не изменить компанию, а наконец показать то, что она уже есть.</strong> Инфраструктурный B2B-партнёр — не бригада уборщиков.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRESENTATION -->
+<section id="presentation">
+  <div class="container">
+    <div class="section-tag">02 — Презентация</div>
+    <h2 class="section-title">8 слайдов.<br><em>Разбор по существу.</em></h2>
+    <p class="section-lead">PDF-презентация — главный инструмент продаж B2B. Сейчас она информирует, но не продаёт. Каждый слайд ниже — с диагнозом и конкретными проблемами.</p>
+
+    <div class="slides-grid">
+
+      <div class="slide-row">
+        <div class="slide-num">01</div>
+        <div class="slide-content">
+          <div class="slide-subtitle">Обложка</div>
+          <div class="slide-title">«Клининговые услуги для бизнеса»</div>
+          <div class="slide-desc">Голубой фон, стоковое фото женщины-клинера у витрины. Слоган — «С нами мир чище!»</div>
+          <div class="issues">
+            <div class="issue"><span class="issue-dot dot-red"></span><span>Слоган «С нами мир чище» — используют 90% клининговых компаний России. Это не якорь, это фон</span></div>
+            <div class="issue"><span class="issue-dot dot-red"></span><span>Рукописный курсив на слове «услуги» выбивается из стиля, выглядит дёшево на фоне B2B-заявки</span></div>
+            <div class="issue"><span class="issue-dot dot-red"></span><span>Логотип мелкий, теряется в правом верхнем углу — нет визуального веса</span></div>
+            <div class="issue"><span class="issue-dot dot-yellow"></span><span>Фото стоковое: нет аутентичности, клиент не видит реальных объектов компании</span></div>
+            <div class="issue"><span class="issue-dot dot-yellow"></span><span>Нет ни одного факта-якоря: «18 лет», «100+ корпоративных клиентов» — всё это уходит на второй слайд</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-row">
+        <div class="slide-num">02</div>
+        <div class="slide-content">
+          <div class="slide-subtitle">О нас</div>
+          <div class="slide-title">Цифры и объекты обслуживания</div>
+          <div class="slide-desc">18+ лет / 100+ профессионалов / 24/7 / 100+ компаний. Сетка объектов: производства, склады, апарт-отели, ТЦ, фитнес.</div>
+          <div class="issues">
+            <div class="issue"><span class="issue-dot dot-red"></span><span>Заголовок «О нас» — самый скучный вариант из возможных. Нет захвата внимания</span></div>
+            <div class="issue"><span class="issue-dot dot-yellow"></span><span>Цифры «100+» — расплывчато. Почему не «142 корпоративных клиента» или «73 000 м² в обслуживании»?</span></div>
+            <div class="issue"><span class="issue-dot dot-yellow"></span><span>Иконки-фото разного размера, качества и стиля — сетка выглядит хаотично</span></div>
+            <div class="issue"><span class="issue-dot dot-gold"></span><span>Ценность есть: 18+ лет — это сильно для клинингового рынка. Нужно вынести это крупно</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-row">
+        <div class="slide-num">03</div>
+        <div class="slide-content">
+          <div class="slide-subtitle">Миссия и ценности</div>
+          <div class="slide-title">«Быть эталоном надёжности»</div>
+          <div class="slide-desc">Текст миссии и видения + инфографика «капля воды» с ценностями: инновации, прозрачность, качество, партнёрство.</div>
+          <div class="issues">
+            <div class="issue"><span class="issue-dot dot-red"></span><span><strong style="color:var(--red)">Опечатка:</strong> «иновации» без второго «н». Критично для B2B-документа</span></div>
+            <div class="issue"><span class="issue-dot dot-red"></span><span>Текст миссии — корпоративный шаблон, буквально одинаковый с сотнями других компаний</span></div>
+            <div class="issue"><span class="issue-dot dot-yellow"></span><span>Инфографика «капля» нечитаема при проекции или печати — мелкий текст на тёмном фоне</span></div>
+            <div class="issue"><span class="issue-dot dot-yellow"></span><span>«Инновации» в клининге без конкретики — пустое слово. Что именно инновационно?</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-row">
+        <div class="slide-num">04</div>
+        <div class="slide-content">
+          <div class="slide-subtitle">Услуги — основные</div>
+          <div class="slide-title">«Пузырьковая» компоновка услуг</div>
+          <div class="slide-desc">5 услуг в круговой сетке вокруг центра с фото: ежедневная уборка, генеральная, прилегающие территории, номерной фонд, после ремонта.</div>
+          <div class="issues">
+            <div class="issue"><span class="issue-dot dot-red"></span><span>«Пузырьки» с фото — визуально устаревший приём 2015–2018 годов. Смотрится несовременно</span></div>
+            <div class="issue"><span class="issue-dot dot-yellow"></span><span>Список неполный: специализированные работы (полимер, мрамор, химчистка) важнее по маржинальности — они на следующем слайде и это ошибка структуры</span></div>
+            <div class="issue"><span class="issue-dot dot-yellow"></span><span>Нет никакого намёка на ценообразование, объём, зону покрытия</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-row">
+        <div class="slide-num">05</div>
+        <div class="slide-content">
+          <div class="slide-subtitle">Специализированные работы</div>
+          <div class="slide-title">Мрамор, полимер, фасады, химчистка</div>
+          <div class="slide-desc">Список: стекло/фасады, полимерные покрытия, мрамор, химчистка мебели, ковры, грязезащита, зелёные насаждения. Фото — мужчина с пылесосом.</div>
+          <div class="issues">
+            <div class="issue"><span class="issue-dot dot-red"></span><span>Это самые маржинальные и дифференцирующие услуги — они заслуживают заглавного слайда, а не списка с буллитами</span></div>
+            <div class="issue"><span class="issue-dot dot-red"></span><span>Фото: мужчина с бытовым пылесосом. Это генеральная уборка, не специализированные работы — прямое несоответствие</span></div>
+            <div class="issue"><span class="issue-dot dot-yellow"></span><span>Нет ни одного «до/после», ни одного кейса или объекта где это применялось</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-row">
+        <div class="slide-num">06</div>
+        <div class="slide-content">
+          <div class="slide-subtitle">Почему выбирают нас</div>
+          <div class="slide-title">7 причин, одинаковых у всех</div>
+          <div class="slide-desc">Оперативность / Гарантия качества / Индивидуальный подход / Персональный менеджер / Ответственность / Гибкая ценовая политика / Контроль удовлетворённости</div>
+          <div class="issues">
+            <div class="issue"><span class="issue-dot dot-red"></span><span>Все 7 пунктов — стандарт любого подрядчика на рынке. Это не дифференциация, это минимальный порог</span></div>
+            <div class="issue"><span class="issue-dot dot-red"></span><span>«Гибкая ценовая политика» в B2B читается как «мы не знаем, сколько стоим» — красный флаг</span></div>
+            <div class="issue"><span class="issue-dot dot-yellow"></span><span>Блоки раскрыты неравномерно: у некоторых есть описание, у других — только заголовок</span></div>
+            <div class="issue"><span class="issue-dot dot-yellow"></span><span>Фото клинера повторяется с других слайдов — нет разнообразия визуального ряда</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-row">
+        <div class="slide-num">07</div>
+        <div class="slide-content">
+          <div class="slide-subtitle">Клиентская база</div>
+          <div class="slide-title" style="color:var(--gold)">Это ЗОЛОТО — подано как Excel</div>
+          <div class="slide-desc">МВД, УФМС, Нефтяной порт Усть-Луга, БАЛТИНВЕСТБАНК, «Герофарм», Апарт-отели VALO, UNO, БЦ «Невский Плаза», «Зенит Премьер Футбол», АО «Универмаг Московский»...</div>
+          <div class="issues">
+            <div class="issue"><span class="issue-dot dot-red"></span><span>Клиентская база такого уровня — главный аргумент продаж. Сейчас подана как таблица в два столбца без единого логотипа</span></div>
+            <div class="issue"><span class="issue-dot dot-red"></span><span>Нет ни одной цитаты от клиента, ни одной конкретной задачи и результата</span></div>
+            <div class="issue"><span class="issue-dot dot-yellow"></span><span>Фото бизнес-центра VALO крошечное и теряется — а ведь это якорный клиент</span></div>
+            <div class="issue"><span class="issue-dot dot-gold"></span><span>МВД + нефтяной порт + банк = доверие на государственном и инфраструктурном уровне. Это нужно кричать с обложки</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-row">
+        <div class="slide-num">08</div>
+        <div class="slide-content">
+          <div class="slide-subtitle">Контакты</div>
+          <div class="slide-title">Лучший слоган — на последнем слайде</div>
+          <div class="slide-desc">Адрес, два телефона, email, сайт. Слоган: «Надёжный клининг — инвестиция в чистоту, которая создаёт возможности для развития Вашего бизнеса»</div>
+          <div class="issues">
+            <div class="issue"><span class="issue-dot dot-red"></span><span>Лучший слоган презентации — на последнем слайде. Его нужно на обложку</span></div>
+            <div class="issue"><span class="issue-dot dot-yellow"></span><span>Два телефона (+7 812 и +7 921) — путаница, какой основной? B2B-клиент должен знать один номер</span></div>
+            <div class="issue"><span class="issue-dot dot-yellow"></span><span>Нет QR-кода для быстрого сохранения контакта</span></div>
+            <div class="issue"><span class="issue-dot dot-yellow"></span><span>Фото мобильного телефона — самая банальная иллюстрация раздела «контакты»</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="divider">Системные проблемы</div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--border)">
+      <div style="background:var(--bg2);padding:2rem">
+        <div style="font-family:var(--f-mono);font-size:9px;letter-spacing:0.16em;color:var(--red);text-transform:uppercase;margin-bottom:1rem">Нет дизайн-системы</div>
+        <p style="font-size:0.875rem;color:var(--text-dim);line-height:1.7">Разные размеры шрифтов, неконсистентные отступы, смешение иконок и фотографий, рукописный элемент рядом с печатным — каждый слайд выглядит как из разной презентации</p>
+      </div>
+      <div style="background:var(--bg2);padding:2rem">
+        <div style="font-family:var(--f-mono);font-size:9px;letter-spacing:0.16em;color:var(--red);text-transform:uppercase;margin-bottom:1rem">Нет нарратива продажи</div>
+        <p style="font-size:0.875rem;color:var(--text-dim);line-height:1.7">Презентация информирует, но не убеждает и не ведёт к действию. После прочтения клиент знает, что вы делаете, но не понимает, <em style="color:var(--text)">почему именно вы</em></p>
+      </div>
+      <div style="background:var(--bg2);padding:2rem">
+        <div style="font-family:var(--f-mono);font-size:9px;letter-spacing:0.16em;color:var(--yellow);text-transform:uppercase;margin-bottom:1rem">Голубой — не ваш цвет</div>
+        <p style="font-size:0.875rem;color:var(--text-dim);line-height:1.7">Голубой — самый распространённый цвет в клининге. Это делает вас невидимым, а не узнаваемым. Плюс сайт и презентация — разные цвета</p>
+      </div>
+      <div style="background:var(--bg2);padding:2rem">
+        <div style="font-family:var(--f-mono);font-size:9px;letter-spacing:0.16em;color:var(--yellow);text-transform:uppercase;margin-bottom:1rem">Сила не подана</div>
+        <p style="font-size:0.875rem;color:var(--text-dim);line-height:1.7">Слайд с клиентами (МВД, нефтепорт, банк) стоит 7-м из 8. Это самый сильный аргумент — он должен быть в первой трети</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SITE AUDIT -->
+<section id="site">
+  <div class="container">
+    <div class="section-tag">03 — Сайт class-cleaning.ru</div>
+    <h2 class="section-title">Desktop. Tablet. Mobile.<br><em>Полный разбор.</em></h2>
+    <p class="section-lead">Аудит проводился на реальных скриншотах в пяти разрешениях: 1920px, 1440px, 768px (планшет), 390px и 360px (мобайл). Все проблемы зафиксированы визуально.</p>
+
+    <div class="viewport-tabs">
+      <button class="vt active" onclick="showPanel('desktop')">Desktop 1440</button>
+      <button class="vt" onclick="showPanel('tablet')">Tablet 768</button>
+      <button class="vt" onclick="showPanel('mobile')">Mobile 390</button>
+    </div>
+
+    <!-- DESKTOP -->
+    <div class="viewport-panel active" id="panel-desktop">
+
+      <div class="audit-block">
+        <div class="audit-block-title">Хедер / Навигация</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Логотип содержит <strong>«Лининг»</strong> вместо «Клининг» — опечатка в названии бренда</div></div>
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Навигация скрыта за бургер-иконкой. На B2B-сайте клиент должен видеть разделы сразу — Услуги, Цены, О нас. Бургер-меню — мобильная механика</div></div>
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">Телефон на видном месте в центре шапки — хорошо для конверсии</div></div>
+        </div>
+      </div>
+
+      <div class="audit-block">
+        <div class="audit-block-title">Hero-секция</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">Тёмная фотография с жёлтыми перчатками — визуально сильная, хороший контраст с текстом</div></div>
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">CTA-кнопка «СВЯЗАТЬСЯ С НАМИ» жёлтая — хорошо выделяется и читается</div></div>
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Нет подзаголовка с конкретикой. После H1 «Профессиональная клининговая компания» — тишина. Нет ни «18 лет», ни «для бизнеса», ни «100+ корпоративных клиентов»</div></div>
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Нет социального доказательства в hero: рейтинг 4.8 / 1672 отзывов — это мощная цифра, но она спрятана на 8-м экране прокрутки</div></div>
+        </div>
+      </div>
+
+      <div class="audit-block">
+        <div class="audit-block-title">Секция «Преимущества»</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-crit">Критично</span><div class="ai-text"><strong>Баг анимации:</strong> карточки 2 и 3 (Гарантия качества, Прозрачные цены) появляются полупрозрачными. Intersection Observer не срабатывает — пользователь видит ghosted-контент и думает, что сайт сломан</div></div>
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Иконки в мультяшном голубом стиле — не сочетаются с реалистичными фотографиями сайта. Два визуальных языка в одном пространстве</div></div>
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Три преимущества — это минимальный рыночный порог, не дифференциатор. «Обученные клинеры» ожидает любой клиент по умолчанию</div></div>
+        </div>
+      </div>
+
+      <div class="audit-block">
+        <div class="audit-block-title">Секция «Услуги»</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Заголовок «Идеальная чистота без усилий!» — это B2C-язык. На сайте который продаёт бизнесу уборку офисов и производств это звучит легкомысленно</div></div>
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Карточки услуг без цен, описаний и ссылок на отдельные страницы. Клиент не может самостоятельно изучить интересующую услугу</div></div>
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">Горизонтальная карусель на десктопе показывает ~4 карточки — читаемо и удобно</div></div>
+        </div>
+      </div>
+
+      <div class="audit-block">
+        <div class="audit-block-title">Форма захвата (первая, посреди страницы)</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">Минимальная форма: Имя + Телефон + «ПОЗВОНИТЕ МНЕ» — хороший минимализм, не пугает пользователя</div></div>
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Нет конкретики после отправки: когда позвонят? Нет подтверждения, нет timeline — пользователь не знает, что происходит дальше</div></div>
+        </div>
+      </div>
+
+      <div class="audit-block">
+        <div class="audit-block-title">Клинеры / Команда</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">Студийные фото с рейтингами (Арина 4.9, Сергей 4.7, Валерия 4.9) — создают доверие и человеческое лицо сервиса</div></div>
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Показаны только 2 клинера из 4 без явного индикатора, что их больше. Пользователь думает, что команда = 2 человека</div></div>
+        </div>
+      </div>
+
+      <div class="audit-block">
+        <div class="audit-block-title">Отзывы</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-crit">Критично</span><div class="ai-text"><strong>Баг анимации:</strong> блок отзывов загружается полупрозрачным. «4.8 из 1672 отзывов» — мощнейшее доказательство, которое выглядит как ошибка загрузки</div></div>
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Не указан источник отзывов (Яндекс.Карты? Google? 2ГИС?). Без платформы отзывы не верифицированы — доверие падает</div></div>
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Отзывы от частных лиц. На B2B-сайте ценнее отзывы директора по АХО, управляющего объектом, FM-менеджера</div></div>
+        </div>
+      </div>
+
+      <div class="audit-block">
+        <div class="audit-block-title">Блог</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text"><strong>Последняя статья — апрель 2022 года.</strong> 4 года без обновлений. Блог создаёт ощущение заброшенного сайта и вредит SEO</div></div>
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Нужно либо регулярно обновлять (1 статья в месяц), либо скрыть раздел до готовности</div></div>
+        </div>
+      </div>
+
+      <div class="audit-block">
+        <div class="audit-block-title">Клиенты / Партнёры</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-crit">Критично</span><div class="ai-text">На сайте нет раздела с клиентами. Те же МВД, нефтяной порт, VALO, Невский Плаза — которые есть в презентации — <strong>полностью отсутствуют на сайте.</strong> Это главный аргумент продаж</div></div>
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">Карусель партнёров (АРВЭЛ, ХИМИТЕК, Nilfisk Advance, Cleanfix) — хорошие B2B-бренды, добавляют доверие</div></div>
+        </div>
+      </div>
+
+      <div class="audit-block">
+        <div class="audit-block-title">Футер</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Copyright «© 2007–2023» — на дворе 2026. Мелочь, но говорит о невнимании к сайту</div></div>
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Нет ссылок на соцсети, нет мессенджеров (WhatsApp, Telegram). B2B-клиент часто хочет написать, а не звонить</div></div>
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">Навигация в футере (О нас / Услуги / Цены / Отзывы / Акции / Вакансии) — структурированно и полно</div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TABLET -->
+    <div class="viewport-panel" id="panel-tablet">
+
+      <div class="audit-block">
+        <div class="audit-block-title">Hero / Хедер</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">Адаптация hero-секции работает корректно: фото, заголовок и кнопка масштабируются нормально</div></div>
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">Телефон и кнопка МЕНЮ сохраняются в хедере — контакт доступен</div></div>
+        </div>
+      </div>
+
+      <div class="audit-block">
+        <div class="audit-block-title">Секция «Как заказать»</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-crit">Критично</span><div class="ai-text"><strong>Пустой серый блок ~400px высотой</strong> перед контентом секции. Выглядит как сломанный layout. Пользователь думает, что изображение не загрузилось или что-то пошло не так</div></div>
+        </div>
+      </div>
+
+      <div class="audit-block">
+        <div class="audit-block-title">Анимации</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-crit">Критично</span><div class="ai-text">Баг fade-анимации сохраняется: преимущества и отзывы ghosted так же, как на десктопе</div></div>
+        </div>
+      </div>
+
+      <div class="audit-block">
+        <div class="audit-block-title">Контент и структура</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">Карусель услуг работает на планшете — карточки скролятся горизонтально</div></div>
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">Карточки клинеров адаптируются — ширина немного узкая, но читаемо</div></div>
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Форма перестраивается в 1 колонку — поля занимают всю ширину, это хорошо для UX на планшете</div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MOBILE -->
+    <div class="viewport-panel" id="panel-mobile">
+
+      <div class="audit-block">
+        <div class="audit-block-title">Хедер</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text"><strong>Телефон убран из мобильного хедера.</strong> На мобайле пользователь чаще всего именно собирается позвонить — контакта нет сразу</div></div>
+          <div class="ai"><span class="ai-badge b-imp">Важно</span><div class="ai-text">Нет sticky-кнопки звонка / мессенджера. На мобайле это стандарт для сервисных компаний — прямая потеря конверсии</div></div>
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">Логотип и бургер-меню корректно адаптированы</div></div>
+        </div>
+      </div>
+
+      <div class="audit-block">
+        <div class="audit-block-title">Hero</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">Hero работает хорошо: крупный заголовок, кнопка на всю ширину, фото занимает весь экран</div></div>
+        </div>
+      </div>
+
+      <div class="audit-block">
+        <div class="audit-block-title">Секция клинеров</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-crit">Критично</span><div class="ai-text"><strong>Фото клинеров практически невидимы</strong> — белые силуэты на белом фоне. Раздел, который должен создавать доверие, выглядит пустым</div></div>
+        </div>
+      </div>
+
+      <div class="audit-block">
+        <div class="audit-block-title">Анимации и контент</div>
+        <div class="audit-items">
+          <div class="ai"><span class="ai-badge b-crit">Критично</span><div class="ai-text">Fade-баг присутствует: блоки преимуществ и отзывов полупрозрачны, что на мобайле выглядит особенно критично — маленький экран, нет возможности «оценить» всё в перспективе</div></div>
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">Услуги в горизонтальной карусели по одной карточке — удобно для мобайла</div></div>
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">Блог-карточки перестраиваются в 1 колонку — читаемо</div></div>
+          <div class="ai"><span class="ai-badge b-ok">Ок</span><div class="ai-text">Форма адаптирована корректно, поля на всю ширину</div></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- BUGS -->
+<section id="bugs">
+  <div class="container">
+    <div class="section-tag">04 — Реестр багов</div>
+    <h2 class="section-title">Что сломано.<br><em>По приоритету.</em></h2>
+    <p class="section-lead">10 зафиксированных проблем. 3 критических — требуют немедленного исправления до любых работ по ребрендингу.</p>
+
+    <table class="bugs-table">
+      <thead>
+        <tr>
+          <th style="width:40px">#</th>
+          <th>Проблема</th>
+          <th>Где</th>
+          <th>Приоритет</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bug-num">01</td>
+          <td>Fade-анимация зависает — блоки «Преимущества» и «Отзывы» ghosted, выглядят как ошибка загрузки</td>
+          <td style="color:var(--text-dim);font-size:0.8rem">Desktop / Tablet / Mobile</td>
+          <td><span class="crit-pill cp-red">Критично</span></td>
+        </tr>
+        <tr>
+          <td class="bug-num">02</td>
+          <td>~400px пустого серого пространства в секции «Как заказать» — сломанный layout</td>
+          <td style="color:var(--text-dim);font-size:0.8rem">Tablet 768px</td>
+          <td><span class="crit-pill cp-red">Критично</span></td>
+        </tr>
+        <tr>
+          <td class="bug-num">03</td>
+          <td>Фото клинеров невидимы — белые силуэты на белом фоне, раздел выглядит пустым</td>
+          <td style="color:var(--text-dim);font-size:0.8rem">Mobile 390px</td>
+          <td><span class="crit-pill cp-red">Критично</span></td>
+        </tr>
+        <tr>
+          <td class="bug-num">04</td>
+          <td>Опечатка в логотипе на сайте: «Лининг» вместо «Клининг»</td>
+          <td style="color:var(--text-dim);font-size:0.8rem">Все</td>
+          <td><span class="crit-pill cp-red">Критично</span></td>
+        </tr>
+        <tr>
+          <td class="bug-num">05</td>
+          <td>Телефон отсутствует в мобильном хедере — прямая потеря конверсии</td>
+          <td style="color:var(--text-dim);font-size:0.8rem">Mobile</td>
+          <td><span class="crit-pill cp-yellow">Важно</span></td>
+        </tr>
+        <tr>
+          <td class="bug-num">06</td>
+          <td>Нет sticky CTA-кнопки звонка / мессенджера на мобайле</td>
+          <td style="color:var(--text-dim);font-size:0.8rem">Mobile</td>
+          <td><span class="crit-pill cp-yellow">Важно</span></td>
+        </tr>
+        <tr>
+          <td class="bug-num">07</td>
+          <td>Блог не обновлялся с апреля 2022 — 4 года молчания, вредит SEO и доверию</td>
+          <td style="color:var(--text-dim);font-size:0.8rem">Все</td>
+          <td><span class="crit-pill cp-yellow">Важно</span></td>
+        </tr>
+        <tr>
+          <td class="bug-num">08</td>
+          <td>Нет источника отзывов (платформа не указана) — 1672 отзыва без верификации</td>
+          <td style="color:var(--text-dim);font-size:0.8rem">Все</td>
+          <td><span class="crit-pill cp-yellow">Важно</span></td>
+        </tr>
+        <tr>
+          <td class="bug-num">09</td>
+          <td>Нет соцсетей и мессенджеров в футере и хедере</td>
+          <td style="color:var(--text-dim);font-size:0.8rem">Все</td>
+          <td><span class="crit-pill cp-yellow">Важно</span></td>
+        </tr>
+        <tr>
+          <td class="bug-num">10</td>
+          <td>Copyright «© 2007–2023» — устарел на 3 года</td>
+          <td style="color:var(--text-dim);font-size:0.8rem">Все</td>
+          <td><span class="crit-pill cp-green">Мелочь</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- STRATEGY -->
+<section id="strategy">
+  <div class="container">
+    <div class="section-tag">05 — Стратегия ребрендинга</div>
+    <h2 class="section-title">Что строим.<br><em>Зачем и как.</em></h2>
+    <p class="section-lead">Ребрендинг не меняет компанию — он делает видимым то, что уже есть. Инфраструктурный B2B-партнёр с 18-летней историей и государственными клиентами.</p>
+
+    <div class="strategy-grid">
+      <div class="strat-card">
+        <div class="strat-num">01</div>
+        <h3>Один фокус: B2B средний и крупный</h3>
+        <p>Сейчас сайт и презентация говорят одновременно с домохозяйствами, малым бизнесом и крупными корпорациями. Нужно выбрать одного адресата.</p>
+        <ul>
+          <li>Директор по АХО производственного предприятия</li>
+          <li>Управляющий апарт-отелем или бизнес-центром</li>
+          <li>FM-менеджер сети объектов</li>
+        </ul>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">02</div>
+        <h3>Новый слоган и тональность</h3>
+        <p>Уйти от «чистоты» в сторону надёжности, системы и инфраструктуры. Примеры направления:</p>
+        <ul>
+          <li>«Инфраструктура чистоты для вашего бизнеса»</li>
+          <li>«Чистота как система, а не разовая уборка»</li>
+          <li>«Берём на себя. Насовсем.»</li>
+        </ul>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">03</div>
+        <h3>Визуальный язык: единый и сильный</h3>
+        <p>Единая дизайн-система для сайта и презентации. Клиент должен узнавать один бренд в любой точке касания.</p>
+        <ul>
+          <li>Тёмный фирменный цвет вместо голубого</li>
+          <li>Шрифтовая пара: serif + sans</li>
+          <li>Реальные фото объектов вместо стока</li>
+        </ul>
+      </div>
+      <div class="strat-card">
+        <div class="strat-num">04</div>
+        <h3>Клиентская база — в центр коммуникации</h3>
+        <p>Слайд «Нам доверяют» и отсутствие клиентов на сайте — главная упущенная возможность. МВД + нефтяной порт + банк = безупречный аргумент доверия.</p>
+        <ul>
+          <li>Логотипы клиентов в hero сайта</li>
+          <li>Кейсы с конкретными объектами</li>
+          <li>Цитаты от руководителей, не от частных лиц</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider">Новая структура презентации</div>
+
+    <div class="new-slides">
+      <div class="ns"><div class="ns-n">1</div><div class="ns-body"><div class="ns-title">Обложка с якорем</div><div class="ns-desc">Сильный слоган + сразу два факта: «18 лет» и «100+ корпоративных клиентов». Никаких стоковых фото с клинером — реальный объект из портфолио</div></div></div>
+      <div class="ns"><div class="ns-n">2</div><div class="ns-body"><div class="ns-title">Кто мы — 1 большой факт</div><div class="ns-desc">Не «О нас» с таблицей иконок. Один визуально крупный факт + три цифры с контекстом: не «100+», а «142 объекта в обслуживании» или «73 000 м² ежемесячно»</div></div></div>
+      <div class="ns"><div class="ns-n">3</div><div class="ns-body"><div class="ns-title">Нам доверяют — логотипы, не список</div><div class="ns-desc">Перенос со слайда 7 в начало. Логотипы клиентов крупно. Это единственный слайд который закрывает вопрос «а кому вы вообще работаете?» раньше, чем он возникнет</div></div></div>
+      <div class="ns"><div class="ns-n">4</div><div class="ns-body"><div class="ns-title">Что мы делаем — акцент на специализацию</div><div class="ns-desc">Услуги с акцентом на специализированные работы (полимер, мрамор, фасады, химчистка) — именно они отличают от обычной уборщицы. Современная верстка, не «пузырьки»</div></div></div>
+      <div class="ns"><div class="ns-n">5</div><div class="ns-body"><div class="ns-title">Как мы работаем — процесс и контроль</div><div class="ns-desc">Персональный менеджер, отчётность, SLA, контроль качества — это реальные B2B-аргументы. Не «индивидуальный подход», а конкретный процесс взаимодействия</div></div></div>
+      <div class="ns"><div class="ns-n">6</div><div class="ns-body"><div class="ns-title">Кейс — один объект, конкретный результат</div><div class="ns-desc">Один реальный объект: площадь, задача, решение, результат. Даже один кейс с цифрами стоит дороже семи абстрактных «преимуществ»</div></div></div>
+      <div class="ns"><div class="ns-n">7</div><div class="ns-body"><div class="ns-title">Три настоящих отличия</div><div class="ns-desc">Не семь шаблонных пунктов. Три реальных дифференциатора с доказательствами: что конкретно мы делаем иначе, и как это можно проверить</div></div></div>
+      <div class="ns"><div class="ns-n">8</div><div class="ns-body"><div class="ns-title">Контакты + следующий шаг</div><div class="ns-desc">Один телефон. QR-код. Сильный closing statement (он уже есть — «надёжный клининг — инвестиция в чистоту»). Чёткий призыв к конкретному действию</div></div></div>
+    </div>
+
+    <div class="divider">Приоритеты работ</div>
+
+    <div class="priority-list">
+      <div class="prio prio-1">
+        <div class="prio-n">1</div>
+        <div class="prio-body">
+          <h4>Исправить три критических бага сайта</h4>
+          <p>Fade-анимация, пустой блок на планшете, невидимые фото клинеров — до ребрендинга. Это быстрые правки, которые сразу улучшают впечатление</p>
+        </div>
+        <div class="prio-tag">Срочно · Сайт</div>
+      </div>
+      <div class="prio prio-2">
+        <div class="prio-n">2</div>
+        <div class="prio-body">
+          <h4>Разработать единую дизайн-систему</h4>
+          <p>Один визуальный язык для сайта и презентации. Цвет, типографика, фотостиль, паттерны. Всё, что сейчас конфликтует между собой</p>
+        </div>
+        <div class="prio-tag">Стратегия · Дизайн</div>
+      </div>
+      <div class="prio prio-3">
+        <div class="prio-n">3</div>
+        <div class="prio-body">
+          <h4>Переписать позиционирование и тексты</h4>
+          <p>Новый слоган, новый тон, B2B-язык. Убрать «мир чище», убрать «без усилий». Написать как компания, которая берёт на себя ответственность</p>
+        </div>
+        <div class="prio-tag">Копирайтинг</div>
+      </div>
+      <div class="prio prio-4">
+        <div class="prio-n">4</div>
+        <div class="prio-body">
+          <h4>Переверстать презентацию с нуля</h4>
+          <p>На новой дизайн-системе, с новой структурой нарратива, с логотипами клиентов, с реальными фото объектов</p>
+        </div>
+        <div class="prio-tag">Презентация</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:4rem">
+      <div class="callout-tag">Итоговый тезис</div>
+      <p>18 лет. Государственные контракты. Нефтяной порт. Апарт-отели. Банки. <strong>Вся эта сила существует в компании и не существует в её коммуникации.</strong> Задача ребрендинга — устранить этот разрыв. Не придумать новую историю, а наконец рассказать настоящую.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">RAUJIN STUDIO</div>
+  <div class="footer-sub">Branding · Identity · Web — raujin.studio</div>
+</footer>
+
+<script>
+function showPanel(id){
+  document.querySelectorAll('.viewport-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.vt').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
