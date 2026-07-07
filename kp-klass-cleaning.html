@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КП — Класс Клининг СПб / RAUJIN STUDIO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Spectral:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #080808;
+  --accent:   #C4A35A;
+  --text:     #E8E0D0;
+  --bg2:      #111111;
+  --bg3:      #1a1a1a;
+  --gold:     #C4A35A;
+  --gold-l:   #D4B870;
+  --gold-dim: rgba(196,163,90,0.12);
+  --gold-glow:rgba(196,163,90,0.25);
+  --border:   rgba(232,224,208,0.07);
+  --text-dim: rgba(232,224,208,0.45);
+  --font-d:   'Cormorant Garamond', serif;
+  --font-b:   'Spectral', serif;
+  --font-m:   'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-b);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* GRAIN */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* NAV DOTS */
+.nav-dots {
+  position: fixed;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 100;
+}
+.nav-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--border);
+  border: 1px solid rgba(196,163,90,0.3);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.nav-dot.active, .nav-dot:hover {
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold-glow);
+}
+
+/* SECTIONS */
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px clamp(24px, 8vw, 140px);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-label {
+  font-family: var(--font-m);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  opacity: 0.7;
+}
+
+/* ========== COVER ========== */
+#cover {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  text-align: center;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(196,163,90,0.04) 0%, transparent 70%);
+}
+
+.cover-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* Crystal SVG */
+.crystal-wrap {
+  width: 280px;
+  height: 280px;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.cover-kp-tag {
+  font-family: var(--font-m);
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  opacity: 0.6;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.cover-client {
+  font-family: var(--font-d);
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.cover-client em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.cover-sub {
+  margin-top: 20px;
+  font-family: var(--font-b);
+  font-size: 15px;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+  font-weight: 300;
+}
+
+.cover-divider {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  margin: 36px auto 0;
+  opacity: 0.5;
+}
+
+.cover-meta {
+  display: flex;
+  gap: 48px;
+  margin-top: 28px;
+  font-family: var(--font-m);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+}
+
+.cover-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-m);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--text-dim);
+  animation: float 2.5s ease-in-out infinite;
+}
+.cover-scroll svg { opacity: 0.4; }
+
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ========== DIAGNOSIS ========== */
+#diagnosis {
+  background: var(--bg2);
+}
+
+.diagnosis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 56px;
+  align-items: start;
+}
+
+.diag-title {
+  font-family: var(--font-d);
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+.diag-title em { font-style: italic; color: var(--gold); }
+
+.diag-quote {
+  border-left: 1px solid var(--gold);
+  padding: 20px 28px;
+  margin: 32px 0;
+  font-family: var(--font-d);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(232,224,208,0.7);
+}
+
+.pain-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pain-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 20px 24px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pain-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+
+.pain-icon { flex-shrink: 0; margin-top: 2px; }
+
+.pain-text strong {
+  display: block;
+  font-family: var(--font-b);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 4px;
+  letter-spacing: 0.03em;
+}
+.pain-text span {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* ========== VISION ========== */
+#vision {
+  text-align: center;
+  background: var(--bg);
+}
+
+.vision-headline {
+  font-family: var(--font-d);
+  font-size: clamp(42px, 7vw, 96px);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.vision-headline em { font-style: italic; color: var(--gold); }
+
+.vision-sub {
+  max-width: 600px;
+  margin: 32px auto 0;
+  font-size: 16px;
+  color: var(--text-dim);
+  line-height: 1.8;
+}
+
+.vision-pillars {
+  display: flex;
+  gap: 2px;
+  margin-top: 72px;
+  justify-content: center;
+}
+
+.pillar {
+  flex: 1;
+  max-width: 260px;
+  padding: 40px 28px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.pillar:hover { border-color: rgba(196,163,90,0.3); }
+
+.pillar-num {
+  font-family: var(--font-m);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  opacity: 0.6;
+  margin-bottom: 20px;
+}
+
+.pillar svg { margin-bottom: 20px; }
+
+.pillar-title {
+  font-family: var(--font-d);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  margin-bottom: 12px;
+}
+
+.pillar-text {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.65;
+}
+
+.pillar-bg {
+  position: absolute;
+  bottom: -40px;
+  right: -20px;
+  opacity: 0.03;
+}
+
+/* ========== DELIVERABLES ========== */
+#deliverables {
+  background: var(--bg2);
+}
+
+.deliv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.deliv-title {
+  font-family: var(--font-d);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+.deliv-count {
+  font-family: var(--font-m);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+}
+
+.deliverables-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+}
+
+.deliv-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, background 0.3s;
+  cursor: default;
+}
+.deliv-card:hover {
+  border-color: rgba(196,163,90,0.25);
+  background: rgba(196,163,90,0.02);
+}
+
+.deliv-card.featured {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.deliv-card-num {
+  font-family: var(--font-m);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  opacity: 0.5;
+  margin-bottom: 24px;
+}
+
+.deliv-card-icon { margin-bottom: 24px; }
+
+.deliv-card-title {
+  font-family: var(--font-d);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  margin-bottom: 16px;
+}
+
+.deliv-card-desc {
+  font-size: 13.5px;
+  color: var(--text-dim);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.deliv-includes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.deliv-includes li {
+  font-family: var(--font-m);
+  font-size: 11.5px;
+  color: var(--text-dim);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.4;
+}
+.deliv-includes li::before {
+  content: '—';
+  color: var(--gold);
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.deliv-card-price {
+  margin-top: 32px;
+  font-family: var(--font-d);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+.deliv-card-price small {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-family: var(--font-b);
+  font-weight: 300;
+  margin-left: 6px;
+}
+
+.deliv-card-bg {
+  position: absolute;
+  bottom: -30px;
+  right: -20px;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+/* ========== TIMELINE ========== */
+#timeline {
+  background: var(--bg);
+}
+
+.tl-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+.tl-title {
+  font-family: var(--font-d);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+}
+
+.timeline-wrap {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.tl-track {
+  position: absolute;
+  left: 24px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), transparent 90%);
+  opacity: 0.3;
+}
+
+.tl-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: 80px;
+}
+
+.tl-item {
+  position: relative;
+  padding: 36px 0 36px 0;
+  border-bottom: 1px solid var(--border);
+}
+.tl-item:last-child { border-bottom: none; }
+
+.tl-dot {
+  position: absolute;
+  left: -68px;
+  top: 40px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 0 16px rgba(196,163,90,0.4);
+}
+.tl-dot.done { background: var(--gold); }
+
+.tl-week {
+  font-family: var(--font-m);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  opacity: 0.6;
+  margin-bottom: 10px;
+}
+
+.tl-phase {
+  font-family: var(--font-d);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  margin-bottom: 10px;
+}
+
+.tl-tasks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tl-tag {
+  font-family: var(--font-m);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 5px 12px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(196,163,90,0.2);
+  color: var(--text-dim);
+}
+
+.tl-tag.primary {
+  background: rgba(196,163,90,0.18);
+  border-color: rgba(196,163,90,0.4);
+  color: var(--gold);
+}
+
+/* ========== INVESTMENT ========== */
+#investment {
+  background: var(--bg2);
+}
+
+.inv-header {
+  margin-bottom: 56px;
+}
+.inv-title {
+  font-family: var(--font-d);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  margin-bottom: 16px;
+}
+.inv-sub {
+  font-size: 15px;
+  color: var(--text-dim);
+  max-width: 560px;
+}
+
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2px;
+}
+
+.inv-table thead th {
+  font-family: var(--font-m);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  padding: 16px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.inv-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.inv-table tbody tr:hover { background: rgba(196,163,90,0.03); }
+
+.inv-table tbody td {
+  padding: 22px 20px;
+  font-size: 14px;
+  vertical-align: top;
+}
+
+.inv-table td:first-child {
+  font-family: var(--font-d);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+.inv-table td:nth-child(2) {
+  font-family: var(--font-m);
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+.inv-table td:nth-child(3) {
+  font-family: var(--font-m);
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.inv-table td:last-child {
+  font-family: var(--font-d);
+  font-size: 20px;
+  color: var(--text);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.inv-table .priority-row td {
+  background: rgba(196,163,90,0.05);
+}
+.inv-table .priority-row td:last-child { color: var(--gold); }
+
+.inv-table .total-row td {
+  border-top: 1px solid rgba(196,163,90,0.3);
+  border-bottom: none;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+.inv-table .total-row td:first-child {
+  font-family: var(--font-m);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.inv-table .total-row td:last-child {
+  font-family: var(--font-d);
+  font-size: 32px;
+  color: var(--gold);
+}
+
+.inv-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 24px;
+}
+
+.inv-note {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 24px;
+}
+
+.inv-note-title {
+  font-family: var(--font-m);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  opacity: 0.7;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.inv-note-text {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.discount-badge {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 14px 28px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(196,163,90,0.35);
+  font-family: var(--font-d);
+  font-size: 17px;
+  letter-spacing: 0.04em;
+}
+.discount-badge strong { color: var(--gold); font-weight: 400; }
+
+/* ========== CTA ========== */
+#cta {
+  background: var(--bg);
+  text-align: center;
+}
+
+.cta-eyebrow {
+  font-family: var(--font-m);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  opacity: 0.6;
+  margin-bottom: 32px;
+}
+
+.cta-headline {
+  font-family: var(--font-d);
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.cta-headline em { font-style: italic; color: var(--gold); }
+
+.cta-sub {
+  max-width: 500px;
+  margin: 28px auto 0;
+  font-size: 15px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 52px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 36px;
+  background: var(--gold);
+  color: var(--bg);
+  font-family: var(--font-m);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover { opacity: 0.85; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 36px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-m);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s, color 0.2s;
+  cursor: pointer;
+}
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+.cta-contacts {
+  display: flex;
+  gap: 48px;
+  justify-content: center;
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border);
+}
+
+.cta-contact-item {
+  text-align: left;
+}
+.cta-contact-label {
+  font-family: var(--font-m);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  opacity: 0.6;
+  margin-bottom: 6px;
+}
+.cta-contact-val {
+  font-size: 15px;
+  color: var(--text);
+}
+.cta-contact-val a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.cta-contact-val a:hover { color: var(--gold); }
+
+/* FOOTER */
+footer {
+  padding: 40px clamp(24px, 8vw, 140px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+footer .logo-text {
+  font-family: var(--font-m);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--text-dim);
+}
+footer .footer-meta {
+  font-family: var(--font-m);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  opacity: 0.5;
+}
+
+/* REVEAL ANIMATIONS */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Gold line decorative */
+.gold-line {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+  margin-bottom: 28px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .diagnosis-grid { grid-template-columns: 1fr; }
+  .deliverables-grid { grid-template-columns: 1fr; }
+  .deliv-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+  .vision-pillars { flex-direction: column; align-items: center; }
+  .pillar { max-width: 100%; }
+  .inv-notes { grid-template-columns: 1fr; }
+  .cta-contacts { flex-direction: column; gap: 24px; }
+  .cta-buttons { flex-direction: column; align-items: center; }
+  .nav-dots { display: none; }
+  .inv-table td:nth-child(2) { display: none; }
+  .inv-table td:nth-child(3) { display: none; }
+}
+
+@media print {
+  .nav-dots, .cover-scroll { display: none; }
+  section { min-height: auto; padding: 48px 60px; }
+  .reveal { opacity: 1; transform: none; }
+  body::before { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<nav class="nav-dots" id="navDots">
+  <div class="nav-dot active" onclick="scrollTo('#cover')" title="Начало"></div>
+  <div class="nav-dot" onclick="scrollTo('#diagnosis')" title="Диагноз"></div>
+  <div class="nav-dot" onclick="scrollTo('#vision')" title="Видение"></div>
+  <div class="nav-dot" onclick="scrollTo('#deliverables')" title="Состав работ"></div>
+  <div class="nav-dot" onclick="scrollTo('#timeline')" title="Сроки"></div>
+  <div class="nav-dot" onclick="scrollTo('#investment')" title="Инвестиции"></div>
+  <div class="nav-dot" onclick="scrollTo('#cta')" title="Следующий шаг"></div>
+</nav>
+
+<!-- ======================== COVER ======================== -->
+<section id="cover">
+  <div class="cover-inner">
+
+    <div class="cover-kp-tag">Коммерческое предложение · RAUJIN STUDIO</div>
+
+    <!-- CRYSTAL SVG -->
+    <div class="crystal-wrap">
+      <svg viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg" width="280" height="280">
+        <defs>
+          <linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#C4A35A" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#8B6E2F" stop-opacity="0.4"/>
+          </linearGradient>
+          <linearGradient id="cg2" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D4B870" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#C4A35A" stop-opacity="0.1"/>
+          </linearGradient>
+          <linearGradient id="cg3" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="#C4A35A" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#C4A35A" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="softglow">
+            <feGaussianBlur stdDeviation="8" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Outer glow circle -->
+        <circle cx="140" cy="140" r="120" fill="url(#cg3)" opacity="0.5"/>
+
+        <!-- Main crystal facets -->
+        <!-- Top facet -->
+        <polygon points="140,30 195,95 140,80 85,95" fill="url(#cg1)" opacity="0.25"/>
+        <!-- Top-right facet -->
+        <polygon points="195,95 240,160 170,145 140,80" fill="url(#cg1)" opacity="0.18"/>
+        <!-- Top-left facet -->
+        <polygon points="85,95 140,80 110,145 40,160" fill="url(#cg2)" opacity="0.18"/>
+        <!-- Right facet -->
+        <polygon points="240,160 200,230 155,185 170,145" fill="url(#cg1)" opacity="0.2"/>
+        <!-- Left facet -->
+        <polygon points="40,160 125,185 80,230 110,145" fill="url(#cg2)" opacity="0.2"/>
+        <!-- Bottom-center -->
+        <polygon points="155,185 200,230 140,255 80,230 125,185 140,200" fill="url(#cg1)" opacity="0.22"/>
+        <!-- Center facet -->
+        <polygon points="140,80 170,145 140,200 110,145" fill="#C4A35A" opacity="0.08"/>
+
+        <!-- Edge lines -->
+        <polyline points="140,30 195,95 240,160 200,230 140,255 80,230 40,160 85,95 140,30" stroke="url(#cg1)" stroke-width="0.8" fill="none" filter="url(#glow)"/>
+        <!-- Inner structure lines -->
+        <line x1="140" y1="30" x2="140" y2="80" stroke="#C4A35A" stroke-width="0.6" opacity="0.7"/>
+        <line x1="140" y1="80" x2="195" y2="95" stroke="#C4A35A" stroke-width="0.4" opacity="0.4"/>
+        <line x1="140" y1="80" x2="85" y2="95" stroke="#C4A35A" stroke-width="0.4" opacity="0.4"/>
+        <line x1="140" y1="80" x2="170" y2="145" stroke="#C4A35A" stroke-width="0.5" opacity="0.35"/>
+        <line x1="140" y1="80" x2="110" y2="145" stroke="#C4A35A" stroke-width="0.5" opacity="0.35"/>
+        <line x1="170" y1="145" x2="240" y2="160" stroke="#C4A35A" stroke-width="0.4" opacity="0.35"/>
+        <line x1="110" y1="145" x2="40" y2="160" stroke="#C4A35A" stroke-width="0.4" opacity="0.35"/>
+        <line x1="170" y1="145" x2="200" y2="230" stroke="#C4A35A" stroke-width="0.4" opacity="0.3"/>
+        <line x1="110" y1="145" x2="80" y2="230" stroke="#C4A35A" stroke-width="0.4" opacity="0.3"/>
+        <line x1="140" y1="200" x2="170" y2="145" stroke="#C4A35A" stroke-width="0.4" opacity="0.3"/>
+        <line x1="140" y1="200" x2="110" y2="145" stroke="#C4A35A" stroke-width="0.4" opacity="0.3"/>
+        <line x1="140" y1="200" x2="200" y2="230" stroke="#C4A35A" stroke-width="0.4" opacity="0.3"/>
+        <line x1="140" y1="200" x2="80" y2="230" stroke="#C4A35A" stroke-width="0.4" opacity="0.3"/>
+        <line x1="140" y1="200" x2="140" y2="255" stroke="#C4A35A" stroke-width="0.6" opacity="0.5"/>
+
+        <!-- Top apex glow dot -->
+        <circle cx="140" cy="30" r="2.5" fill="#C4A35A" opacity="0.9" filter="url(#glow)"/>
+        <!-- Center highlight -->
+        <circle cx="140" cy="130" r="3" fill="#D4B870" opacity="0.4" filter="url(#softglow)"/>
+
+        <!-- Floating particles -->
+        <circle cx="62" cy="70" r="1" fill="#C4A35A" opacity="0.5">
+          <animate attributeName="opacity" values="0.5;0.9;0.5" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="218" cy="88" r="1.5" fill="#C4A35A" opacity="0.4">
+          <animate attributeName="opacity" values="0.4;0.8;0.4" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="44" cy="195" r="1" fill="#C4A35A" opacity="0.35">
+          <animate attributeName="opacity" values="0.35;0.7;0.35" dur="2.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="238" cy="210" r="1.2" fill="#C4A35A" opacity="0.4">
+          <animate attributeName="opacity" values="0.4;0.75;0.4" dur="3.5s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Rotation animation of entire crystal -->
+        <animateTransform attributeName="transform" type="rotate" values="0 140 140;2 140 140;0 140 140;-2 140 140;0 140 140" dur="8s" repeatCount="indefinite"/>
+      </svg>
+    </div>
+
+    <div class="cover-client">
+      Ребрендинг<br><em>Класс Клининг</em>
+    </div>
+    <div class="cover-sub">Коммерческое предложение от RAUJIN STUDIO</div>
+
+    <div class="cover-divider"></div>
+
+    <div class="cover-meta">
+      <span>Юлии Бахваловой</span>
+      <span>Июль 2026</span>
+      <span>Версия 1.0</span>
+    </div>
+  </div>
+
+  <div class="cover-scroll">
+    <span>ЛИСТАЙТЕ</span>
+    <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+      <rect x="6" y="0" width="4" height="14" rx="2" fill="#C4A35A"/>
+      <path d="M4 18l4 5 4-5" stroke="#C4A35A" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ======================== DIAGNOSIS ======================== -->
+<section id="diagnosis">
+  <div class="section-label reveal">01 — Мы вас услышали</div>
+
+  <div class="diagnosis-grid">
+    <div>
+      <div class="diag-title reveal">
+        Сильная компания<br>в слабой<br><em>упаковке</em>
+      </div>
+
+      <div class="diag-quote reveal reveal-delay-1">
+        «Ссылку на старый сайт стыдно отправлять — это прошлый век. Хочется активно развивать продажи, но нечем.»
+        <br><br>— Юлия, Исполнительный директор
+      </div>
+
+      <p class="reveal reveal-delay-2" style="font-size:15px; color:var(--text-dim); line-height:1.8; max-width:480px;">
+        Вы обслуживаете VALO, Петрович, нефтяной порт в Усть-Луге, сети автоцентров.
+        Это не малый бизнес — это серьёзный B2B-игрок с 50–200 млн оборота.
+        Но визуальный язык компании не отражает этого уровня.
+      </p>
+    </div>
+
+    <ul class="pain-list">
+      <li class="pain-item reveal reveal-delay-1">
+        <div class="pain-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#C4A35A" stroke-width="1" opacity="0.4"/>
+            <line x1="12" y1="7" x2="12" y2="13" stroke="#C4A35A" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="12" cy="16.5" r="1" fill="#C4A35A"/>
+          </svg>
+        </div>
+        <div class="pain-text">
+          <strong>Нет входящего трафика</strong>
+          <span>Сайт не генерирует лиды. Новые клиенты приходят только через сарафанное радио и тендеры — оба канала не масштабируются.</span>
+        </div>
+      </li>
+      <li class="pain-item reveal reveal-delay-2">
+        <div class="pain-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="14" rx="1" stroke="#C4A35A" stroke-width="1" opacity="0.4"/>
+            <path d="M3 9h18" stroke="#C4A35A" stroke-width="1" opacity="0.4"/>
+            <path d="M8 13h4M8 16h2" stroke="#C4A35A" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M16 13l2 2-2 2" stroke="#C4A35A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="pain-text">
+          <strong>Сайт без структуры и воронки</strong>
+          <span>Сделан собственными силами. Нет понятной логики, нет конверсионных элементов, тексты написаны не для клиента.</span>
+        </div>
+      </li>
+      <li class="pain-item reveal reveal-delay-3">
+        <div class="pain-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 6h16M4 12h10M4 18h7" stroke="#C4A35A" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+            <circle cx="19" cy="17" r="4" stroke="#C4A35A" stroke-width="1" opacity="0.4"/>
+            <path d="M17 17h4M19 15v4" stroke="#C4A35A" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pain-text">
+          <strong>Нет единой айдентики</strong>
+          <span>Сайт и презентация существуют в разных визуальных мирах. Клиент не чувствует целостности бренда.</span>
+        </div>
+      </li>
+      <li class="pain-item reveal reveal-delay-4">
+        <div class="pain-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L15 8.5L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L9 8.5L12 2Z" stroke="#C4A35A" stroke-width="1" opacity="0.4" fill="none"/>
+            <path d="M12 6L13.8 9.7L18 10.27L15 13.14L15.7 17L12 15L8.3 17L9 13.14L6 10.27L10.2 9.7L12 6Z" fill="#C4A35A" opacity="0.12"/>
+          </svg>
+        </div>
+        <div class="pain-text">
+          <strong>Упущенные тендеры</strong>
+          <span>Профессиональная презентация влияет на исход тендера. Сейчас документы не передают уровень компании.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================== VISION ======================== -->
+<section id="vision">
+  <div class="section-label reveal" style="text-align:center">02 — Наше видение</div>
+
+  <div class="vision-headline reveal">
+    Бренд, который<br>закрывает сделки<br><em>до переговоров</em>
+  </div>
+  <div class="vision-sub reveal reveal-delay-1">
+    Мы создадим систему визуальных решений, при которой каждый контакт с брендом —
+    от визитки до сайта — транслирует одно: <em style="color:var(--gold-l);font-style:italic">здесь работают профессионалы</em>.
+  </div>
+
+  <div class="vision-pillars reveal reveal-delay-2">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <!-- Icon: Authority -->
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <rect x="8" y="28" width="6" height="8" rx="0.5" fill="#C4A35A" opacity="0.25"/>
+        <rect x="17" y="20" width="6" height="16" rx="0.5" fill="#C4A35A" opacity="0.4"/>
+        <rect x="26" y="12" width="6" height="24" rx="0.5" fill="#C4A35A" opacity="0.6"/>
+        <path d="M26 12L29 8L32 12" stroke="#C4A35A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="pillar-title">Авторитет</div>
+      <div class="pillar-text">Визуальный язык, который говорит «мы делаем это профессионально» ещё до первого звонка.</div>
+      <!-- bg -->
+      <svg class="pillar-bg" width="100" height="100" viewBox="0 0 100 100" fill="none">
+        <polygon points="50,5 95,28 95,72 50,95 5,72 5,28" stroke="#C4A35A" stroke-width="0.5"/>
+      </svg>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <!-- Icon: Consistency -->
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <rect x="4" y="4" width="14" height="14" rx="1" stroke="#C4A35A" stroke-width="1" opacity="0.5"/>
+        <rect x="22" y="4" width="14" height="14" rx="1" stroke="#C4A35A" stroke-width="1" opacity="0.5"/>
+        <rect x="4" y="22" width="14" height="14" rx="1" stroke="#C4A35A" stroke-width="1" opacity="0.5"/>
+        <rect x="22" y="22" width="14" height="14" rx="1" stroke="#C4A35A" stroke-width="1" opacity="0.5"/>
+        <line x1="18" y1="11" x2="22" y2="11" stroke="#C4A35A" stroke-width="0.8" opacity="0.4"/>
+        <line x1="11" y1="18" x2="11" y2="22" stroke="#C4A35A" stroke-width="0.8" opacity="0.4"/>
+        <line x1="29" y1="18" x2="29" y2="22" stroke="#C4A35A" stroke-width="0.8" opacity="0.4"/>
+        <line x1="18" y1="29" x2="22" y2="29" stroke="#C4A35A" stroke-width="0.8" opacity="0.4"/>
+      </svg>
+      <div class="pillar-title">Единство</div>
+      <div class="pillar-text">Логотип, сайт, презентация, визитки, спецодежда — единая система, а не набор разрозненных файлов.</div>
+      <svg class="pillar-bg" width="100" height="100" viewBox="0 0 100 100" fill="none">
+        <polygon points="50,5 95,28 95,72 50,95 5,72 5,28" stroke="#C4A35A" stroke-width="0.5"/>
+      </svg>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <!-- Icon: Growth -->
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="14" stroke="#C4A35A" stroke-width="0.8" opacity="0.3"/>
+        <path d="M12 26 C14 20 18 18 20 14 C22 10 24 8 28 10" stroke="#C4A35A" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <circle cx="28" cy="10" r="2" fill="#C4A35A" opacity="0.7"/>
+      </svg>
+      <div class="pillar-title">Рост</div>
+      <div class="pillar-text">15+ лидов в месяц — ваша цель через 6 месяцев. Правильный бренд — обязательное условие для этого роста.</div>
+      <svg class="pillar-bg" width="100" height="100" viewBox="0 0 100 100" fill="none">
+        <polygon points="50,5 95,28 95,72 50,95 5,72 5,28" stroke="#C4A35A" stroke-width="0.5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== DELIVERABLES ======================== -->
+<section id="deliverables">
+  <div class="deliv-header">
+    <div>
+      <div class="section-label reveal">03 — Состав работ</div>
+      <div class="deliv-title reveal">Что входит<br>в проект</div>
+    </div>
+    <div class="deliv-count reveal">5 блоков · полный пакет</div>
+  </div>
+
+  <div class="deliverables-grid">
+
+    <!-- LOGO — featured -->
+    <div class="deliv-card featured reveal">
+      <div>
+        <div class="deliv-card-num">БЛОК 01 · ПРИОРИТЕТ</div>
+        <!-- Logo icon SVG -->
+        <div class="deliv-card-icon">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+            <defs>
+              <linearGradient id="li1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#C4A35A"/>
+                <stop offset="100%" stop-color="#8B6E2F"/>
+              </linearGradient>
+            </defs>
+            <!-- Stylized K/crystal logo mark -->
+            <polygon points="28,4 48,16 48,40 28,52 8,40 8,16" stroke="url(#li1)" stroke-width="1" fill="none" opacity="0.5"/>
+            <polygon points="28,10 44,19 44,37 28,46 12,37 12,19" stroke="#C4A35A" stroke-width="0.5" fill="none" opacity="0.25"/>
+            <!-- K letterform abstracted -->
+            <path d="M22 18v20M22 28l12-10M22 28l12 10" stroke="#C4A35A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="deliv-card-title">Логотип и фирменный стиль</div>
+        <div class="deliv-card-desc">
+          Редизайн концепции. Новый знак, который будет работать на визитке, спецодежде,
+          сайте и бланках одинаково убедительно. Исходники в AI, SVG, EPS + руководство по применению.
+        </div>
+        <ul class="deliv-includes">
+          <li>3 концепции на выбор → 1 финальная</li>
+          <li>Знак + логотип (горизонт. и вертикаль.)</li>
+          <li>Монохромная + инверсная версии</li>
+          <li>Слоган и дескриптор бренда</li>
+          <li>Цветовая палитра + типографика</li>
+          <li>Исходники AI / SVG / EPS + PNG экспорт</li>
+          <li>Гайдлайн по применению (10–12 стр.)</li>
+        </ul>
+        <div class="deliv-card-price">от 60 000 ₽ <small></small></div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:center;">
+        <!-- Decorative transformation SVG -->
+        <svg width="220" height="220" viewBox="0 0 220 220" fill="none" opacity="0.7">
+          <defs>
+            <linearGradient id="tg1" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#C4A35A" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#C4A35A" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#C4A35A" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Old state: rough/broken shape -->
+          <path d="M40 160 L60 110 L50 80 L80 70 L70 40 L100 60 L95 90" stroke="#C4A35A" stroke-width="0.7" stroke-dasharray="3,4" opacity="0.3" fill="none" stroke-linecap="round"/>
+          <!-- Arrow/path of transformation -->
+          <path d="M95 90 Q110 90 125 110" stroke="url(#tg1)" stroke-width="1.5" fill="none"/>
+          <path d="M122 107 L125 110 L121 112" stroke="#C4A35A" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <!-- New state: clean crystal -->
+          <polygon points="165,45 195,95 185,155 145,175 115,150 110,105" stroke="#C4A35A" stroke-width="1" fill="rgba(196,163,90,0.04)"/>
+          <line x1="165" y1="45" x2="148" y2="108" stroke="#C4A35A" stroke-width="0.5" opacity="0.4"/>
+          <line x1="195" y1="95" x2="148" y2="108" stroke="#C4A35A" stroke-width="0.5" opacity="0.4"/>
+          <line x1="185" y1="155" x2="148" y2="108" stroke="#C4A35A" stroke-width="0.5" opacity="0.4"/>
+          <line x1="145" y1="175" x2="148" y2="108" stroke="#C4A35A" stroke-width="0.5" opacity="0.4"/>
+          <line x1="115" y1="150" x2="148" y2="108" stroke="#C4A35A" stroke-width="0.5" opacity="0.4"/>
+          <line x1="110" y1="105" x2="148" y2="108" stroke="#C4A35A" stroke-width="0.5" opacity="0.4"/>
+          <circle cx="148" cy="108" r="3" fill="#C4A35A" opacity="0.5"/>
+          <!-- Labels -->
+          <text x="30" y="185" font-family="JetBrains Mono, monospace" font-size="9" fill="#C4A35A" opacity="0.35" letter-spacing="1">СЕЙЧАС</text>
+          <text x="128" y="195" font-family="JetBrains Mono, monospace" font-size="9" fill="#C4A35A" opacity="0.6" letter-spacing="1">ПОСЛЕ</text>
+        </svg>
+      </div>
+      <svg class="deliv-card-bg" width="180" height="180" viewBox="0 0 180 180" fill="none">
+        <polygon points="90,5 170,48 170,132 90,175 10,132 10,48" stroke="#C4A35A" stroke-width="0.5"/>
+      </svg>
+    </div>
+
+    <!-- PRESENTATION -->
+    <div class="deliv-card reveal reveal-delay-1">
+      <div class="deliv-card-num">БЛОК 02 · ПРИОРИТЕТ</div>
+      <div class="deliv-card-icon">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <rect x="6" y="4" width="32" height="40" rx="1" stroke="#C4A35A" stroke-width="1" opacity="0.4"/>
+          <rect x="10" y="9" width="24" height="15" rx="0.5" fill="#C4A35A" opacity="0.08"/>
+          <line x1="10" y1="30" x2="28" y2="30" stroke="#C4A35A" stroke-width="1" opacity="0.4"/>
+          <line x1="10" y1="35" x2="22" y2="35" stroke="#C4A35A" stroke-width="1" opacity="0.3"/>
+          <line x1="10" y1="40" x2="18" y2="40" stroke="#C4A35A" stroke-width="1" opacity="0.2"/>
+          <path d="M22 9l3 7.5L30 9" stroke="#C4A35A" stroke-width="0.8" opacity="0.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="deliv-card-title">Коммерческая презентация</div>
+      <div class="deliv-card-desc">
+        Новая с нуля. Структура, тексты (совместно), дизайн — для холодного B2B-питча,
+        email-рассылки и встреч с крупными клиентами.
+      </div>
+      <ul class="deliv-includes">
+        <li>12–18 слайдов в системе нового бренда</li>
+        <li>PDF (финальная) + PPTX (редактируемая)</li>
+        <li>Тексты — совместно (вы — факты, мы — стиль)</li>
+        <li>Версия для печати + экранная версия</li>
+      </ul>
+      <div class="deliv-card-price">от 45 000 ₽ <small></small></div>
+      <svg class="deliv-card-bg" width="140" height="140" viewBox="0 0 140 140" fill="none">
+        <rect x="10" y="10" width="120" height="120" stroke="#C4A35A" stroke-width="0.5"/>
+      </svg>
+    </div>
+
+    <!-- WEBSITE -->
+    <div class="deliv-card reveal reveal-delay-2">
+      <div class="deliv-card-num">БЛОК 03</div>
+      <div class="deliv-card-icon">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <rect x="4" y="8" width="40" height="32" rx="1.5" stroke="#C4A35A" stroke-width="1" opacity="0.4"/>
+          <line x1="4" y1="15" x2="44" y2="15" stroke="#C4A35A" stroke-width="0.8" opacity="0.3"/>
+          <circle cx="10" cy="11.5" r="1.5" fill="#C4A35A" opacity="0.4"/>
+          <circle cx="15" cy="11.5" r="1.5" fill="#C4A35A" opacity="0.3"/>
+          <circle cx="20" cy="11.5" r="1.5" fill="#C4A35A" opacity="0.2"/>
+          <rect x="9" y="21" width="12" height="12" rx="0.5" fill="#C4A35A" opacity="0.08"/>
+          <rect x="25" y="21" width="15" height="5" rx="0.5" fill="#C4A35A" opacity="0.06"/>
+          <rect x="25" y="28" width="10" height="5" rx="0.5" fill="#C4A35A" opacity="0.06"/>
+          <!-- SEO antenna -->
+          <path d="M38 8V4M35 6l3-3 3 3" stroke="#C4A35A" stroke-width="1" opacity="0.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="deliv-card-title">Редизайн сайта</div>
+      <div class="deliv-card-desc">
+        WordPress. Новый дизайн, конверсионная структура, SEO-оптимизация.
+        Яндекс.Метрика, раздел кейсов, форма заявки, HR-страница.
+      </div>
+      <ul class="deliv-includes">
+        <li>15–20 страниц в единой системе бренда</li>
+        <li>SEO-структура и мета-оптимизация</li>
+        <li>Интеграция Яндекс.Метрики + целей</li>
+        <li>Раздел кейсов, вакансий, форма заявки</li>
+        <li>Адаптив для мобильных устройств</li>
+        <li>Обучение и передача специалисту</li>
+      </ul>
+      <div class="deliv-card-price">от 160 000 ₽ <small></small></div>
+      <svg class="deliv-card-bg" width="140" height="140" viewBox="0 0 140 140" fill="none">
+        <circle cx="70" cy="70" r="60" stroke="#C4A35A" stroke-width="0.5"/>
+      </svg>
+    </div>
+
+    <!-- PRINT -->
+    <div class="deliv-card reveal reveal-delay-1">
+      <div class="deliv-card-num">БЛОК 04</div>
+      <div class="deliv-card-icon">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <!-- Business card -->
+          <rect x="4" y="14" width="40" height="26" rx="1.5" stroke="#C4A35A" stroke-width="1" opacity="0.4"/>
+          <line x1="4" y1="22" x2="44" y2="22" stroke="#C4A35A" stroke-width="0.6" opacity="0.2"/>
+          <rect x="8" y="25" width="10" height="10" rx="5" fill="#C4A35A" opacity="0.1"/>
+          <line x1="22" y1="27" x2="38" y2="27" stroke="#C4A35A" stroke-width="1" opacity="0.35"/>
+          <line x1="22" y1="31" x2="34" y2="31" stroke="#C4A35A" stroke-width="1" opacity="0.25"/>
+          <line x1="22" y1="35" x2="30" y2="35" stroke="#C4A35A" stroke-width="1" opacity="0.2"/>
+          <!-- Uniform suggestion -->
+          <path d="M14 8 L18 14 H30 L34 8 L28 6 L24 10 L20 6Z" stroke="#C4A35A" stroke-width="0.8" fill="none" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="deliv-card-title">Визитки и спецодежда</div>
+      <div class="deliv-card-desc">
+        Дизайн визиток (2 стороны) и фирменной спецодежды/рабочей одежды.
+        Передача исходников вашему дизайнеру для производства.
+      </div>
+      <ul class="deliv-includes">
+        <li>Визитки: дизайн лицо + оборот, под печать</li>
+        <li>Спецодежда: дизайн 2–3 позиции</li>
+        <li>Исходники AI/PDF для типографии</li>
+        <li>Макеты для согласования с производством</li>
+      </ul>
+      <div class="deliv-card-price">от 30 000 ₽ <small></small></div>
+      <svg class="deliv-card-bg" width="140" height="140" viewBox="0 0 140 140" fill="none">
+        <polygon points="70,5 135,38 135,102 70,135 5,102 5,38" stroke="#C4A35A" stroke-width="0.5"/>
+      </svg>
+    </div>
+
+    <!-- REPUTATION -->
+    <div class="deliv-card reveal reveal-delay-2" style="grid-column: span 2;">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:40px; align-items:center;">
+        <div>
+          <div class="deliv-card-num">БЛОК 05 · ОПЦИОНАЛЬНО</div>
+          <div class="deliv-card-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <path d="M24 4L28.5 15.5H41L31 23L34.5 34.5L24 27.5L13.5 34.5L17 23L7 15.5H19.5L24 4Z" stroke="#C4A35A" stroke-width="1" fill="rgba(196,163,90,0.08)" opacity="0.7"/>
+              <circle cx="24" cy="20" r="4" fill="#C4A35A" opacity="0.2"/>
+            </svg>
+          </div>
+          <div class="deliv-card-title">Работа с репутацией</div>
+          <div class="deliv-card-desc">
+            Вы отметили, что тема интересна. Мы предлагаем аудит текущих отзывов,
+            стратегию присутствия на отраслевых площадках и шаблоны для сбора обратной связи от клиентов.
+          </div>
+        </div>
+        <ul class="deliv-includes">
+          <li>Аудит репутации (2ГИС, Яндекс, отраслевые реестры)</li>
+          <li>Стратегия сбора отзывов от текущих клиентов</li>
+          <li>Шаблоны кейсов для тендерной документации</li>
+          <li>Рекомендации по размещению на B2B-площадках</li>
+          <li>Позиционирование для участия в ассоциациях</li>
+        </ul>
+      </div>
+      <div class="deliv-card-price" style="margin-top:24px;">от 20 000 ₽ <small> · обсуждается отдельно</small></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======================== TIMELINE ======================== -->
+<section id="timeline">
+  <div class="tl-header">
+    <div class="section-label reveal">04 — Сроки</div>
+    <div class="tl-title reveal">Как это будет<br>происходить</div>
+  </div>
+
+  <div class="timeline-wrap">
+    <div class="tl-track"></div>
+    <div class="tl-items">
+
+      <div class="tl-item reveal">
+        <div class="tl-dot done"></div>
+        <div class="tl-week">СЕЙЧАС · НЕДЕЛЯ 1</div>
+        <div class="tl-phase">Старт и погружение</div>
+        <p style="font-size:13.5px; color:var(--text-dim); max-width:560px;">
+          Подписание договора, предоплата 50%. Передача файлов и материалов. Стратегический бриф-звонок с Юлией и собственником.
+        </p>
+        <div class="tl-tasks">
+          <span class="tl-tag primary">Договор </span>
+          <span class="tl-tag primary">Бриф-сессия</span>
+          <span class="tl-tag">Получение исходников</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal reveal-delay-1">
+        <div class="tl-dot"></div>
+        <div class="tl-week">НЕДЕЛЯ 1–2 · ПРИОРИТЕТ</div>
+        <div class="tl-phase">Логотип</div>
+        <p style="font-size:13.5px; color:var(--text-dim); max-width:560px;">
+          Три концепции знака + мудборд. Презентация по видеозвонку. Правки, утверждение, подготовка исходников.
+        </p>
+        <div class="tl-tasks">
+          <span class="tl-tag primary">3 концепции</span>
+          <span class="tl-tag primary">Видеопрезентация</span>
+          <span class="tl-tag">Исходники AI/SVG</span>
+          <span class="tl-tag">Слоган</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal reveal-delay-2">
+        <div class="tl-dot"></div>
+        <div class="tl-week">НЕДЕЛЯ 2–3 · ПРИОРИТЕТ</div>
+        <div class="tl-phase">Презентация + Визитки</div>
+        <p style="font-size:13.5px; color:var(--text-dim); max-width:560px;">
+          Параллельная разработка. Структура и тексты — вместе, дизайн — мы.
+          Визитки готовятся на базе утверждённого логотипа.
+        </p>
+        <div class="tl-tasks">
+          <span class="tl-tag primary">PDF + PPTX</span>
+          <span class="tl-tag primary">Визитки под печать</span>
+          <span class="tl-tag">Совместная работа над текстами</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal reveal-delay-3">
+        <div class="tl-dot"></div>
+        <div class="tl-week">НЕДЕЛЯ 3–5</div>
+        <div class="tl-phase">Дизайн сайта</div>
+        <p style="font-size:13.5px; color:var(--text-dim); max-width:560px;">
+          Прототип структуры → дизайн в Figma → согласование → вёрстка на WordPress.
+          Параллельно — дизайн спецодежды.
+        </p>
+        <div class="tl-tasks">
+          <span class="tl-tag">Прототип</span>
+          <span class="tl-tag">Figma-дизайн</span>
+          <span class="tl-tag">WordPress-вёрстка</span>
+          <span class="tl-tag">SEO</span>
+          <span class="tl-tag">Яндекс.Метрика</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal reveal-delay-4">
+        <div class="tl-dot"></div>
+        <div class="tl-week">НЕДЕЛЯ 5–6 · ФИНАЛ</div>
+        <div class="tl-phase">Запуск и передача</div>
+        <p style="font-size:13.5px; color:var(--text-dim); max-width:560px;">
+          Итоговая проверка, финальные правки, передача всех исходников.
+          Обучение специалиста по работе с сайтом. Оплата второй части.
+        </p>
+        <div class="tl-tasks">
+          <span class="tl-tag primary">Сдача проекта</span>
+          <span class="tl-tag">Все исходники</span>
+          <span class="tl-tag">Обучение</span>
+          <span class="tl-tag">Гарантийный период</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================== INVESTMENT ======================== -->
+<section id="investment">
+  <div class="inv-header">
+    <div class="section-label reveal">05 — Инвестиции</div>
+    <div class="inv-title reveal">Стоимость проекта</div>
+    <div class="inv-sub reveal reveal-delay-1">
+      Работаем как ИП по договору с ООО «Класс Клининг СПб».
+      Оплата по безналу, без НДС.
+    </div>
+  </div>
+
+  <div class="reveal reveal-delay-2">
+    <table class="inv-table">
+      <thead>
+        <tr>
+          <th>Блок работ</th>
+          <th>Что включает</th>
+          <th>Срок</th>
+          <th style="text-align:right">Стоимость</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="priority-row">
+          <td>Логотип и фирменный стиль</td>
+          <td>3 концепции, исходники AI/SVG, слоган, цвет, шрифт</td>
+          <td>1–2 нед.</td>
+          <td>60 000 ₽</td>
+        </tr>
+        <tr class="priority-row">
+          <td>Коммерческая презентация</td>
+          <td>12–18 слайдов, PDF + PPTX, тексты совместно</td>
+          <td>2–3 нед.</td>
+          <td>45 000 ₽</td>
+        </tr>
+        <tr class="priority-row">
+          <td>Визитки</td>
+          <td>Дизайн 2 стороны, макет под печать</td>
+          <td>1 нед.</td>
+          <td>12 000 ₽</td>
+        </tr>
+        <tr>
+          <td>Редизайн сайта</td>
+          <td>WordPress, 15–20 стр., SEO, Метрика, адаптив</td>
+          <td>3–4 нед.</td>
+          <td>160 000 ₽</td>
+        </tr>
+        <tr>
+          <td>Фирменная спецодежда</td>
+          <td>Дизайн 2–3 позиции, исходники для производства</td>
+          <td>1 нед.</td>
+          <td>25 000 ₽</td>
+        </tr>
+        <tr class="total-row">
+          <td>ИТОГО ПО ПРАЙСУ</td>
+          <td></td>
+          <td></td>
+          <td>302 000 ₽</td>
+        </tr>
+        <tr class="total-row" style="border-top:none;">
+          <td style="color:var(--gold); font-family:var(--font-b); font-size:15px; letter-spacing:0.02em;">Скидка за полный пакет −10%</td>
+          <td></td>
+          <td></td>
+          <td style="color:var(--gold); font-size:36px;">271 800 ₽</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="reveal reveal-delay-3">
+    <p style="font-family:var(--font-m); font-size:11px; letter-spacing:0.1em; color:var(--text-dim); margin:16px 0 24px; padding-left:20px; border-left:1px solid rgba(196,163,90,0.3);">
+      Работаем без НДС (ИП). Все суммы окончательные.
+    </p>
+
+    <div class="inv-notes">
+      <div class="inv-note">
+        <div class="inv-note-title">Условия оплаты</div>
+        <div class="inv-note-text">50% при старте проекта, 50% при сдаче. Безналичный расчёт по договору с ИП, закрывающие документы.</div>
+      </div>
+      <div class="inv-note">
+        <div class="inv-note-title">Исходники</div>
+        <div class="inv-note-text">Все исходные файлы передаются вашему дизайнеру. AI, SVG, EPS, Figma, PPTX, WordPress-шаблон.</div>
+      </div>
+      <div class="inv-note">
+        <div class="inv-note-title">Гарантия</div>
+        <div class="inv-note-text">2 месяца гарантийной поддержки на сайт. Правки в рамках ТЗ входят в стоимость.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal reveal-delay-4">
+    <div class="discount-badge" style="margin-top:40px;">
+      Если начинаем с <strong>логотипа + презентации</strong> (приоритет) —
+      это <strong>105 000 ₽</strong>, старт за одну неделю.
+    </div>
+  </div>
+</section>
+
+<!-- ======================== CTA ======================== -->
+<section id="cta">
+  <div class="cta-eyebrow reveal">06 — Следующий шаг</div>
+
+  <div class="cta-headline reveal">
+    Готовы начать<br>с <em>логотипа</em>?
+  </div>
+
+  <div class="cta-sub reveal reveal-delay-1">
+    Презентация нужна как можно скорее — мы это слышим.
+    Напишите нам в Telegram, и мы стартуем в течение рабочей недели.
+  </div>
+
+  <!-- Decorative arc SVG -->
+  <div class="reveal reveal-delay-2" style="margin: 48px auto; width:200px; height:80px; position:relative;">
+    <svg width="200" height="80" viewBox="0 0 200 80" fill="none">
+      <path d="M10 70 C10 70 50 10 100 10 C150 10 190 70 190 70" stroke="#C4A35A" stroke-width="0.8" opacity="0.3" fill="none"/>
+      <circle cx="10" cy="70" r="3" fill="#C4A35A" opacity="0.4"/>
+      <circle cx="100" cy="10" r="4" fill="#C4A35A" opacity="0.7">
+        <animate attributeName="r" values="3;5;3" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="190" cy="70" r="3" fill="#C4A35A" opacity="0.4"/>
+      <text x="85" y="8" font-family="JetBrains Mono, monospace" font-size="8" fill="#C4A35A" opacity="0.5" text-anchor="middle" letter-spacing="1">СТАРТ</text>
+      <text x="12" y="84" font-family="JetBrains Mono, monospace" font-size="7" fill="#C4A35A" opacity="0.35" text-anchor="middle">КП</text>
+      <text x="188" y="84" font-family="JetBrains Mono, monospace" font-size="7" fill="#C4A35A" opacity="0.35" text-anchor="middle">∞</text>
+    </svg>
+  </div>
+
+  <div class="cta-buttons reveal reveal-delay-3">
+    <a href="https://t.me/nixdenix" class="btn-primary" target="_blank">
+      <svg width="16" height="14" viewBox="0 0 16 14" fill="none">
+        <path d="M1 7h14M9 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Написать в Telegram
+    </a>
+    <a href="mailto:nixentum@gmail.com" class="btn-secondary">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+        <rect x="1" y="1" width="14" height="10" rx="1" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M1 2l7 5 7-5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      Написать на email
+    </a>
+  </div>
+
+  <div class="cta-contacts reveal reveal-delay-4">
+    <div class="cta-contact-item">
+      <div class="cta-contact-label">TELEGRAM</div>
+      <div class="cta-contact-val"><a href="https://t.me/nixdenix" target="_blank">@nixdenix</a></div>
+    </div>
+    <div class="cta-contact-item">
+      <div class="cta-contact-label">EMAIL</div>
+      <div class="cta-contact-val"><a href="mailto:nixentum@gmail.com">nixentum@gmail.com</a></div>
+    </div>
+    <div class="cta-contact-item">
+      <div class="cta-contact-label">САЙТ</div>
+      <div class="cta-contact-val" style="color:var(--text-dim);">raujin.studio <span style="font-family:var(--font-m);font-size:10px;letter-spacing:0.1em;color:var(--gold);opacity:0.6;">(в разработке)</span></div>
+    </div>
+    <div class="cta-contact-item">
+      <div class="cta-contact-label">ДЛЯ ЮЛИИ</div>
+      <div class="cta-contact-val"><a href="https://t.me/JuliaBakhvalova" target="_blank">@JuliaBakhvalova</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-text">RAUJIN STUDIO · 2026</div>
+  <div class="footer-meta">КП подготовлено для ООО «Класс Клининг СПб» · Конфиденциально</div>
+</footer>
+
+<script>
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+revealEls.forEach(el => observer.observe(el));
+
+// Nav dots
+const sections = ['cover','diagnosis','vision','deliverables','timeline','investment','cta'];
+const dots = document.querySelectorAll('.nav-dot');
+
+function scrollTo(id) {
+  document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY + window.innerHeight / 2;
+  sections.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.offsetTop;
+    const bot = top + el.offsetHeight;
+    if (scrollY >= top && scrollY < bot) {
+      dots.forEach(d => d.classList.remove('active'));
+      if (dots[i]) dots[i].classList.add('active');
+    }
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
